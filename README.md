@@ -1,89 +1,149 @@
-# Expos Project
+# Expos Monorepo Project
 
-## Database Setup with PostgreSQL and PostGIS
+## Overview
 
-This project uses PostgreSQL with PostGIS extension for geospatial data handling.
+This is a comprehensive monorepo setup for the Expos project, featuring a modern development workflow with automated CI/CD, code quality tools, and multiple applications.
 
-### Prerequisites
+## Project Structure
 
-- Docker and Docker Compose installed on your system
-- Node.js and npm/pnpm installed
+- **`apps/api`** - NestJS backend API with PostgreSQL and PostGIS
+- **`apps/web`** - Next.js web application
+- **`expos/`** - Main Expos Next.js application
+- **`packages/shared`** - Shared TypeScript utilities and types
 
-### Getting Started
+## Features
 
-1. Clone the repository
-2. Start the database using Docker Compose:
+- 🏗️ **Monorepo Architecture** - Organized workspace with pnpm
+- 🔧 **Modern Tooling** - Biome for linting/formatting, Prettier for code style
+- 🚀 **CI/CD Pipeline** - GitHub Actions with automated testing and quality checks
+- 🗄️ **Database** - PostgreSQL with PostGIS for geospatial data
+- 🔒 **Type Safety** - Full TypeScript support across all packages
+- 📱 **Multi-Platform** - Web and mobile-ready applications
+
+## Prerequisites
+
+- Node.js 18+ and pnpm installed
+- Docker and Docker Compose for database
+- Git for version control
+
+## Getting Started
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd expos
+   ```
+
+2. **Install dependencies**
+   ```bash
+   pnpm install
+   ```
+
+3. **Start the database**
+   ```bash
+   docker-compose up -d
+   ```
+
+4. **Set up environment variables**
+   Copy `.env.example` files to `.env` in project root and `apps/api`
+
+5. **Run development servers**
+   ```bash
+   pnpm dev
+   ```
+
+## Development Workflow
+
+### Available Scripts
+
+- `pnpm dev` - Start all development servers
+- `pnpm build` - Build all packages
+- `pnpm lint` - Run Biome linting
+- `pnpm lint:fix` - Fix linting issues
+- `pnpm format` - Format code with Biome
+- `pnpm typecheck` - Run TypeScript checks
+
+### Code Quality
+
+This project uses:
+- **Biome** for fast linting and formatting
+- **Prettier** for consistent code style
+- **Husky** for Git hooks
+- **lint-staged** for pre-commit checks
+
+### CI/CD Pipeline
+
+The GitHub Actions workflow automatically:
+- Runs linting and formatting checks
+- Performs TypeScript type checking
+- Builds and tests all packages
+- Runs security audits
+- Enforces quality gates
+
+## Database Setup
+
+### PostgreSQL with PostGIS
+
+The API uses PostgreSQL with PostGIS extension for geospatial features:
 
 ```bash
-docker-compose up -d
-```
-
-This will start a PostgreSQL database with PostGIS extension enabled.
-
-### Environment Variables
-
-The project uses environment variables for configuration. Copy the `.env.example` files to `.env` in the project root and in the `apps/api` directory if they don't exist already.
-
-#### Main Environment Variables
-
-```
 # Database Configuration
 POSTGRES_HOST=localhost
 POSTGRES_PORT=5432
 POSTGRES_USER=postgres
 POSTGRES_PASSWORD=postgres
 POSTGRES_DB=expos
-
-# API Configuration
-API_PORT=3000
-API_PREFIX=api
-CORS_ORIGIN=http://localhost:3001
-
-# JWT Configuration
-JWT_SECRET=your-secret-key
-JWT_EXPIRATION=1d
 ```
-
-### API Database Connection
-
-The API uses TypeORM to connect to the PostgreSQL database. The connection is configured in `apps/api/src/app.module.ts` using environment variables.
 
 ### Geospatial Features
 
-The project includes a `Location` entity that demonstrates how to use PostGIS for geospatial data:
+- Store and query location data
+- Proximity searches
+- Distance calculations
+- Geographic indexing
 
-- Store points with latitude and longitude
-- Query locations by proximity
-- Calculate distances between points
+## API Usage
 
 ### Running the API
 
 ```bash
 cd apps/api
-npm install
-npm run start:dev
+pnpm install
+pnpm run start:dev
 ```
 
-The API will be available at http://localhost:3000/api.
+API available at: `http://localhost:3000/api`
 
-### Testing the Database Connection
+### Example Requests
 
-You can test the database connection by creating a new location:
-
+**Create Location:**
 ```bash
 curl -X POST http://localhost:3000/api/locations \
   -H "Content-Type: application/json" \
   -d '{"name":"Test Location","description":"A test location","latitude":40.7128,"longitude":-74.0060}'
 ```
 
-And then retrieve all locations:
-
+**Get All Locations:**
 ```bash
 curl http://localhost:3000/api/locations
 ```
 
-Or find locations near a point:
-
+**Find Nearby Locations:**
 ```bash
 curl "http://localhost:3000/api/locations/nearby?lat=40.7128&lng=-74.0060&distance=10"
 ```
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Run quality checks: `pnpm lint && pnpm typecheck`
+5. Commit your changes
+6. Push and create a Pull Request
+
+The CI/CD pipeline will automatically run all checks on your PR.
+
+## License
+
+This project is licensed under the MIT License.
